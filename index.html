@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>今日のゆる占い</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css?v=11">
+</head>
+<body>
+
+    <div class="card">
+        
+        <div id="input-screen">
+            <div class="logo-area">
+                <h1 class="main-title">今日の“ゆる占い”</h1>
+                <p class="sub-title">〜クリア不能な開運ミッション〜</p>
+            </div>
+
+            <div class="input-panel">
+                <p class="panel-label">ENTER BIRTHDATE</p>
+                <div class="date-input-container">
+                    <div class="input-box year">
+                        <label>YEAR</label>
+                        <input type="number" id="year" placeholder="1995">
+                    </div>
+                    <div class="input-box">
+                        <label>MONTH</label>
+                        <input type="number" id="month" placeholder="5">
+                    </div>
+                    <div class="input-box">
+                        <label>DAY</label>
+                        <input type="number" id="day" placeholder="15">
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="registerUser()">診断をはじめる</button>
+        </div>
+
+        <div id="welcome-screen" style="display: none;">
+            <div class="logo-area-small">
+                <h1 class="main-title small">今日の“ゆる占い”</h1>
+                <p class="sub-title small-ver">〜クリア不能な開運ミッション〜</p>
+            </div>
+            
+            <div class="user-info-area">
+                <p class="info-label">生年月日</p>
+                <p class="info-date"><span id="user-bd-display"></span></p>
+            </div>
+            
+            <button onclick="showDailyFortune()">今日の運勢を見る</button>
+            <div class="reset-link" onclick="clearData()">別の生年月日を入力する</div>
+        </div>
+
+        <div id="result-screen" style="display: none;">
+            <div class="result-header">
+                <h1 class="result-title">今日の運勢</h1>
+                <div class="date-display" id="today-date">2024.01.01</div>
+            </div>
+
+            <div class="chart-container">
+                <svg viewBox="0 0 300 300">
+                    <defs>
+                        <linearGradient id="gradientStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#ff8fab;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#a29bfe;stop-opacity:1" />
+                        </linearGradient>
+                        <linearGradient id="gradientFill" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" style="stop-color:#ff8fab;stop-opacity:0.5" />
+                            <stop offset="100%" style="stop-color:#a29bfe;stop-opacity:0.5" />
+                        </linearGradient>
+                    </defs>
+
+                    <polygon points="150,70 226,126 197,214 103,214 74,126" class="chart-bg"/>
+                    <polygon points="150,90 207,132 185,198 115,198 93,132" class="chart-bg"/>
+                    
+                    <polygon id="radar-polygon" points="150,150 150,150 150,150 150,150 150,150" class="chart-polygon" />
+
+                    <text x="150" y="135" text-anchor="middle" class="center-score-label">TOTAL</text>
+                    <text id="main-total-score" x="150" y="155" text-anchor="middle" class="center-score-value">--</text>
+
+                    <text x="150" y="55" text-anchor="middle" class="chart-label">恋愛</text>
+                    <text id="g-score-1" x="150" y="40" text-anchor="middle" class="chart-score" fill="#ff8fab">--</text>
+
+                    <text x="260" y="130" text-anchor="middle" class="chart-label">仕事</text>
+                    <text id="g-score-2" x="260" y="115" text-anchor="middle" class="chart-score" fill="#a29bfe">--</text>
+
+                    <text x="220" y="245" text-anchor="middle" class="chart-label">金運</text>
+                    <text id="g-score-3" x="220" y="260" text-anchor="middle" class="chart-score" fill="#fdcb6e">--</text>
+
+                    <text x="80" y="245" text-anchor="middle" class="chart-label">健康</text>
+                    <text id="g-score-4" x="80" y="260" text-anchor="middle" class="chart-score" fill="#81ecec">--</text>
+
+                    <text x="40" y="130" text-anchor="middle" class="chart-label">対人</text>
+                    <text id="g-score-5" x="40" y="115" text-anchor="middle" class="chart-score" fill="#74b9ff">--</text>
+                </svg>
+            </div>
+
+            <div class="general-comment-box">
+                <span class="comment-title">運命の啓示 (ORACLE)</span>
+                <span class="comment-text" id="total-comment-text">...</span>
+            </div>
+
+            <div id="details-container">
+                <div class="detail-box type-love">
+                    <div class="detail-header">
+                        <span class="detail-title">恋愛運</span>
+                        <span class="detail-score" id="score-love">--</span>
+                    </div>
+                    <span class="detail-text" id="text-love">...</span>
+                </div>
+                <div class="detail-box type-work">
+                    <div class="detail-header">
+                        <span class="detail-title">仕事運</span>
+                        <span class="detail-score" id="score-work">--</span>
+                    </div>
+                    <span class="detail-text" id="text-work">...</span>
+                </div>
+                <div class="detail-box type-money">
+                    <div class="detail-header">
+                        <span class="detail-title">金運</span>
+                        <span class="detail-score" id="score-money">--</span>
+                    </div>
+                    <span class="detail-text" id="text-money">...</span>
+                </div>
+                <div class="detail-box type-health">
+                    <div class="detail-header">
+                        <span class="detail-title">健康運</span>
+                        <span class="detail-score" id="score-health">--</span>
+                    </div>
+                    <span class="detail-text" id="text-health">...</span>
+                </div>
+                <div class="detail-box type-human">
+                    <div class="detail-header">
+                        <span class="detail-title">対人運</span>
+                        <span class="detail-score" id="score-human">--</span>
+                    </div>
+                    <span class="detail-text" id="text-human">...</span>
+                </div>
+            </div>
+
+            <div class="lucky-item-box">
+                <span class="lucky-label">本日の必須アイテム</span>
+                <span class="lucky-content" id="lucky-item-text">...</span>
+            </div>
+
+            <button onclick="location.reload()" style="margin-top:30px; background:rgba(0,0,0,0.05); color:#555; box-shadow:none;">閉じる</button>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
